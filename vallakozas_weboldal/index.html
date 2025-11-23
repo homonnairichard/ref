@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weboldalkészítő & Fejlesztő Portfólió</title>
+
+    <!-- Betűtípus -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Alap stílusok */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f97316;
+            --dark: #020617;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --border: #e2e8f0;
+            --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
+            --transition: all 0.25s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background: radial-gradient(circle at top left, #e0f2fe 0, #f8fafc 40%, #eef2ff 100%);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 96px 0;
+        }
+
+        /* Szekció címek */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.1rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 8px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            bottom: 0;
+            left: 0;
+            border-radius: 999px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            max-width: 360px;
+            text-align: right;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            background: var(--dark);
+            color: white;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        
+        .btn i {
+            font-size: 0.85rem;
+        }
+
+        .btn:hover {
+            background: #020617;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--dark);
+            border-color: var(--border);
+        }
+        
+        .btn-secondary:hover {
+            background: #e5edff;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .header-inner {
+            backdrop-filter: blur(18px);
+            background: rgba(248, 250, 252, 0.92);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            transition: var(--transition);
+        }
+        
+        .header-inner.scrolled {
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+        }
+        
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark);
+            text-decoration: none;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        
+        .logo span {
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 22px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--dark);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            background: var(--dark);
+            bottom: -4px;
+            left: 0;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 140px 0 96px;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 999px;
+            background: radial-gradient(circle at 20% 0, rgba(37, 99, 235, 0.18), transparent 60%);
+            top: -120px;
+            left: -60px;
+            z-index: -1;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border-radius: 999px;
+            background: radial-gradient(circle at 80% 100%, rgba(248, 113, 113, 0.2), transparent 60%);
+            bottom: -140px;
+            right: -80px;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 56px;
+        }
+        
+        .hero-text {
+            flex: 1.2;
+            max-width: 560px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.04);
+            border: 1px dashed rgba(148, 163, 184, 0.9);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--gray);
+            margin-bottom: 18px;
+        }
+
+        .hero-badge i {
+            color: var(--primary);
+        }
+        
+        .hero-text h1 {
+            font-size: 2.6rem;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+        
+        .hero-text h1 span {
+            color: var(--primary);
+        }
+        
+        .hero-sub {
+            font-size: 0.98rem;
+            color: var(--gray);
+            margin-bottom: 24px;
+            max-width: 460px;
+        }
+        
+        .hero-meta {
+            display: flex;
+            gap: 24px;
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 14px;
+        }
+
+        .hero-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-meta i {
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+       .hero-image-inner {
+            position: relative;
+            width: 320px;
+            max-width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            background: radial-gradient(circle at top, #e0f2fe, #1e293b);
+        }
+
+       .hero-image-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(2px);
+        }
+
+
+        .hero-tag {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            background: rgba(15, 23, 42, 0.86);
+            color: #e5e7eb;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-tag span.dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #22c55e;
+        }
+        
+        /* About Section */
+        .about {
+            background: rgba(248, 250, 252, 0.9);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+        }
+        
+        .about-text {
+            flex: 1.4;
+        }
+        
+        .about-text p {
+            margin-bottom: 14px;
+            color: var(--gray);
+            font-size: 0.96rem;
+        }
+
+        .about-text ul {
+            margin-left: 18px;
+            margin-bottom: 14px;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .about-text li + li {
+            margin-top: 4px;
+        }
+        
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .skill {
+            background: white;
+            color: var(--dark);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid var(--border);
+        }
+        
+        /* Services Section */
+        .services {
+            background: white;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        
+        .service-card {
+            background: #f9fafb;
+            padding: 24px 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            text-align: left;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.18), transparent 70%);
+            top: -40px;
+            right: -20px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-4px);
+            background: #f8fafc;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+        
+        .service-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: white;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 14px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 14px;
+            font-size: 0.93rem;
+        }
+        
+        .price {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .price span {
+            font-size: 0.85rem;
+            color: var(--gray);
+            font-weight: normal;
+        }
+        
+        /* Why me Section */
+        .why {
+            background: #020617;
+            color: #e5e7eb;
+        }
+
+        .why .section-title h2 {
+            color: #e5e7eb;
+        }
+
+        .why .section-title h2::after {
+            background: linear-gradient(to right, #e5e7eb, #f97316);
+        }
+
+        .why .section-title p {
+            color: #9ca3af;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .why-item {
+            background: rgba(15, 23, 42, 0.85);
+            padding: 18px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            transition: var(--transition);
+        }
+
+        .why-item:hover {
+            transform: translateY(-3px);
+            border-color: #e5e7eb;
+        }
+
+        .why-icon {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .why-item h3 {
+            font-size: 1rem;
+            margin-bottom: 6px;
+            color: #e5e7eb;
+        }
+
+        .why-item p {
+            font-size: 0.9rem;
+            color: #cbd5f5;
+        }
+
+        /* Process Section */
+        .process {
+            background: #f9fafb;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .process-step {
+            background: white;
+            border-radius: 14px;
+            padding: 18px 16px;
+            border: 1px dashed var(--border);
+            position: relative;
+        }
+
+        .step-number {
+            width: 26px;
+            height: 26px;
+            border-radius: 999px;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.86rem;
+            margin-bottom: 8px;
+        }
+
+        .process-step h3 {
+            margin-bottom: 6px;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        .process-step p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Portfolio Section */
+        .portfolio {
+            background: white;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 22px;
+        }
+        
+        .portfolio-item {
+            border-radius: 18px;
+            overflow: hidden;
+            position: relative;
+            height: 260px;
+            border: 1px solid var(--border);
+            background: #020617;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+            filter: grayscale(0.2);
+        }
+        
+        .portfolio-info {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            background: rgba(15, 23, 42, 0.9);
+            color: white;
+            padding: 10px 12px;
+            border-radius: 12px;
+            transform: translateY(8px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .portfolio-item:hover .portfolio-info {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .portfolio-item:hover img {
+            transform: scale(1.03) translateY(-4px);
+            filter: grayscale(0);
+        }
+        
+        .portfolio-info h3 {
+            font-size: 0.96rem;
+            margin-bottom: 4px;
+        }
+        
+        .portfolio-info p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-bottom: 6px;
+        }
+        
+        .portfolio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        
+        .tag {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.7);
+            color: #e5e7eb;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+        
+        /* Testimonials Section */
+        .testimonials-section {
+            background: #020617;
+            color: white;
+            position: relative;
+        }
+
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.25), transparent 60%);
+        }
+
+        .testimonials-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonials-section .section-title h2 {
+            color: #e5e7eb;
+        }
+
+        .testimonials-section .section-title h2::after {
+            background: linear-gradient(to right, #e5e7eb, #f97316);
+        }
+
+        .testimonials-section .section-title p {
+            color: #9ca3af;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .testimonial-item {
+            background: rgba(15, 23, 42, 0.92);
+            border-radius: 16px;
+            padding: 18px 16px;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            position: relative;
+        }
+
+        .testimonial-content {
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+        .quote-icon {
+            font-size: 2.4rem;
+            color: rgba(148, 163, 184, 0.35);
+            position: absolute;
+            top: -10px;
+            left: -2px;
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #e5e7eb;
+            margin-bottom: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid rgba(148, 163, 184, 0.6);
+            padding-top: 10px;
+        }
+
+        .author-avatar {
+            width: 32px;
+            height: 32px;
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            border: 1px solid rgba(148, 163, 184, 0.8);
+        }
+
+        .author-info h4 {
+            margin: 0 0 2px 0;
+            color: #e5e7eb;
+            font-size: 0.9rem;
+        }
+
+        .author-info p {
+            margin: 0;
+            color: #9ca3af;
+            font-size: 0.8rem;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: white;
+        }
+        
+        .contact-content {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .contact-icon {
+            width: 38px;
+            height: 38px;
+            background: #eff6ff;
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            margin-right: 12px;
+        }
+        
+        .contact-details h4 {
+            font-size: 0.95rem;
+            margin-bottom: 3px;
+            color: var(--dark);
+        }
+
+        .contact-details p a,
+        .contact-details p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-decoration: none;
+        }
+
+        .contact-details p a:hover {
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 12px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            background: #f9fafb;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            background: white;
+            box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: #020617;
+            color: white;
+            padding: 40px 0 20px;
+            border-top: 1px solid rgba(30, 64, 175, 0.7);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 32px;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+        
+        .footer-col {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .footer-col h3 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        
+        .footer-col p {
+            margin-bottom: 12px;
+            opacity: 0.8;
+            font-size: 0.85rem;
+        }
+
+        .footer-note {
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background: rgba(15, 23, 42, 0.8);
+            color: white;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .footer-links {
+            list-style: none;
+            font-size: 0.85rem;
+        }
+        
+        .footer-links li {
+            margin-bottom: 5px;
+        }
+        
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 12px;
+            border-top: 1px solid rgba(15, 23, 42, 0.8);
+            opacity: 0.8;
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+            }
+            
+            .hero-text {
+                max-width: 100%;
+            }
+
+            .section-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .section-title p {
+                text-align: left;
+            }
+
+            .about-content,
+            .contact-content {
+                flex-direction: column;
+            }
+        }
+
+        /* Mobil menü */
+        @media (max-width: 768px) {
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(248, 250, 252, 0.98);
+                backdrop-filter: blur(18px);
+                border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+                padding: 12px 0 16px;
+            }
+            
+            .nav-links.active li {
+                margin: 4px 0;
+                text-align: center;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-inner" id="headerInner">
+            <div class="container">
+                <nav class="navbar">
+                    <a href="#home" class="logo">Web<span>Mester</span></a>
+                    <ul class="nav-links">
+                        <li><a href="#about">Rólam</a></li>
+                        <li><a href="#services">Szolgáltatások</a></li>
+                        <li><a href="#portfolio">Portfólió</a></li>
+                        <li><a href="#testimonials">Vélemények</a></li>
+                        <li><a href="#contact">Kapcsolat</a></li>
+                    </ul>
+                    <div class="mobile-menu">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Egyszerű, átlátható <span>weboldalak</span> vállalkozásoknak.</h1>
+                    <div class="hero-btns">
+                        <a href="#portfolio" class="btn"><i class="fas fa-play"></i>Munkáim</a>
+                        <a href="#contact" class="btn btn-secondary"><i class="fas fa-paper-plane"></i>Kérj ajánlatot</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-image-inner">
+                        <img src="hatterkep.jpg" alt="Webfejlesztés">
+                        <div class="hero-tag">
+                            <span class="dot"></span>
+                            <span>Nyitott vagyok új projektekre</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Rólam</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3 class="about-name">Homonnai Richárd vagyok, 19 éves weboldal-fejlesztő.</h3>
+
+                    <p>
+                        Több éve foglalkozom modern, gyors és megbízható weboldalak tervezésével.
+                        Olyan oldalakat készítek, amelyek nemcsak jól néznek ki, hanem könnyen kezelhetők,
+                        érthetők és valóban segítik a vállalkozásodat.
+                    </p>
+
+                    <p>
+                        Fiatal fejlesztőként az a célom, hogy a weboldalad egyszerű, átlátható és hatékony legyen –
+                        felesleges bonyolítások nélkül.
+                    </p>
+
+                    <p>Minden projektnél arra figyelek, hogy:</p>
+
+                    <ul>
+                        <li>a weboldal kiválóan működjön mobilon, tableten és számítógépen is,</li>
+                        <li>a látogatók könnyen eligazodjanak rajta,</li>
+                        <li>az oldal valódi eredményt hozzon: több érdeklődőt, foglalást vagy vásárlót.</li>
+                    </ul>
+
+                    <p>
+                        Ha szeretnél egy modern, gyors és felhasználóbarát weboldalt,
+                        szívesen segítek megvalósítani.
+                    </p>
+
+                    <div class="skills">
+                        <div class="skill">HTML5 &amp; CSS3</div>
+                        <div class="skill">JavaScript</div>
+                        <div class="skill">React</div>
+                        <div class="skill">Alap keresőoptimalizálás (Google)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Szolgáltatások</h2>
+                <p>Ezekben tudok segíteni, ha új weboldalt szeretnél, vagy a meglévőt szeretnéd rendben tudni.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Új weboldal készítése</h3>
+                    <p>Teljesen egyedi, egyszerűen kezelhető weboldalt készítek a vállalkozásodnak, megbeszélt kinézettel és tartalommal.</p>
+                    <div class="price">60.000 Ft-tól <span>(a pontos ár az igényektől függ)</span></div>
+                    <a href="#contact" class="btn btn-secondary">Beszéljük át</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Weboldal karbantartás</h3>
+                    <p>Ha már van weboldalad, de nem szeretnél vele technikailag foglalkozni, rám bízhatod a frissítéseket és apró javításokat.</p>
+                    <div class="price">10.000 Ft/hó <span>alap csomag</span></div>
+                    <a href="#contact" class="btn btn-secondary">Érdekel a karbantartás</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why me Section -->
+    <section class="why" id="why">
+        <div class="container">
+            <div class="section-title">
+                <h2>Miért velem dolgozz?</h2>
+                <p>Nem ügynökség vagyok, hanem egy ember, akivel könnyen tudsz beszélni, és akinek fontos, hogy elégedett legyél.</p>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-item">
+                    <i class="fas fa-user-graduate why-icon"></i>
+                    <h3>Fiatal, naprakész tudás</h3>
+                    <p>19 évesen naponta használom a mai webes megoldásokat, így a weboldalad nem lesz „régi típusú”.</p>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-comments why-icon"></i>
+                    <h3>Érthető kommunikáció</h3>
+                    <p>Nem szakmai szavakkal dobálózom, hanem elmagyarázok mindent úgy, hogy pontosan tudd, mi fog történni.</p>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-handshake why-icon"></i>
+                    <h3>Rugalmasság</h3>
+                    <p>Alkalmazkodom hozzád: e-mail, telefon, Messenger – ahogy neked a legegyszerűbb.</p>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-life-ring why-icon"></i>
+                    <h3>Utólagos segítség</h3>
+                    <p>Az átadás után sem tűnök el, kérdés esetén később is számíthatsz rám.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process" id="process">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hogyan dolgozom?</h2>
+                <p>Röviden, három lépésben. Nincs bonyolult folyamat, mindent átbeszélünk útközben.</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Kapcsolatfelvétel</h3>
+                    <p>Írsz vagy felhívsz, elmondod, mire van szükséged, és milyen weboldalt képzelsz el.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Tervezés és készítés</h3>
+                    <p>Megtervezem és elkészítem az oldalt, közben egyeztetünk a kinézetről és a szövegekről is.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Átadás és magyarázat</h3>
+                    <p>Átadom a kész weboldalt, és megmutatom, hogyan tudod használni a sajátodként a továbbiakban.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="section-title">
+      <h2>Portfólió</h2>
+      <p>Ízelítő abból, milyen típusú vállalkozásoknak készítek letisztult, modern weboldalakat.</p>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <!-- Autoszerelő -->
+      <a href="https://homonnairichard.github.io/ref/autoszerelo/" class="portfolio-link">
+        <div class="portfolio-item">
+          <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+               alt="Autoszerelő műhely weboldal">
+          <div class="portfolio-info">
+            <h3>Autoszerelő műhely</h3>
+            <p>Egyszerűen átlátható weboldal helyi autószerviznek, ahol a szolgáltatások, árak és elérhetőség a fókusz.</p>
+            <div class="portfolio-tags">
+              <div class="tag">Szolgáltatás</div>
+              <div class="tag">Időpontfoglalás</div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Fodrászat -->
+      <a href="https://homonnairichard.github.io/ref/fodrasz/" class="portfolio-link">
+        <div class="portfolio-item">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+               alt="Fodrász / szépségszalon weboldal">
+          <div class="portfolio-info">
+            <h3>Fodrászat &amp; szépségszalon</h3>
+            <p>Modern, bizalmat keltő bemutatkozó oldal, ahol a vendégek gyorsan megtalálják a szolgáltatásokat és az árlistát.</p>
+            <div class="portfolio-tags">
+              <div class="tag">Szépségipar</div>
+              <div class="tag">Online jelenlét</div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Étterem / kajálda -->
+      <a href="https://homonnairichard.github.io/ref/etterem/" class="portfolio-link">
+        <div class="portfolio-item">
+          <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+               alt="Étterem vagy kajálda weboldal">
+          <div class="portfolio-info">
+            <h3>Étterem &amp; kajálda</h3>
+            <p>Étterem weboldala online étlappal és foglalási lehetőséggel, hogy a vendégek pár kattintással asztalt foglalhassanak.</p>
+            <div class="portfolio-tags">
+              <div class="tag">Vendéglátás</div>
+              <div class="tag">Online foglalás</div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="container testimonials-inner">
+            <div class="section-title">
+                <h2>Vélemények</h2>
+                <p>Néhány visszajelzés azoktól, akikkel már dolgoztam együtt.</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-item">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">Richárd olyan weboldalt készített nekünk, ami tényleg illik a cégünkhöz. Gyorsan dolgozott, és minden kérdésre érthetően válaszolt.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Éva</h4>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-item">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">Az új oldalunk áttekinthető lett, és az ügyfeleink is könnyebben eligazodnak rajta. A közös munka végig gördülékeny volt.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>N. Péter</h4>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-item">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">A weboldal karbantartását is Richárd intézi, így nekünk ezzel nem kell foglalkoznunk. Ha valami apróságot kérünk, hamar reagál.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Sz. Anna</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kapcsolat</h2>
+                <p>Írj nyugodtan akkor is, ha még csak ötleted van, és nem tudod pontosan, milyen weboldalra lenne szükséged.</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p><a href="mailto:info@webmester.hu">info@webmester.hu</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Telefon</h4>
+                            <p><a href="tel:+36301234567">+36 30 123 4567</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Helyszín</h4>
+                            <p>Tiszaújváros, Magyarország</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Név" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Tárgy" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Üzenet" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Üzenet küldése</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>WebMester</h3>
+                    <p class="footer-note">Egyedi, kézzel készített weboldalak kisvállalkozásoknak.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Oldalak</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Kezdőlap</a></li>
+                        <li><a href="#about">Rólam</a></li>
+                        <li><a href="#services">Szolgáltatások</a></li>
+                        <li><a href="#why">Miért én?</a></li>
+                        <li><a href="#process">Folyamat</a></li>
+                        <li><a href="#portfolio">Portfólió</a></li>
+                        <li><a href="#testimonials">Vélemények</a></li>
+                        <li><a href="#contact">Kapcsolat</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Szolgáltatások</h3>
+                    <ul class="footer-links">
+                        <li><a href="#services">Új weboldal készítése</a></li>
+                        <li><a href="#services">Weboldal karbantartás</a></li>
+                        <li><a href="#services">Alap keresőoptimalizálás</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 WebMester · Homonnai Richárd. Minden jog fenntartva.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const headerInner = document.getElementById('headerInner');
+            if (window.scrollY > 40) {
+                headerInner.classList.add('scrolled');
+            } else {
+                headerInner.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                e.preventDefault();
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerOffset = 72;
+                    const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+                    const offsetPosition = elementPosition - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Köszönöm a megkeresést! Hamarosan válaszolok.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

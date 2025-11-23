@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Belle Cuisine | Étlap</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+        html{scroll-behavior:smooth;}
+        body{
+            font-family:'Montserrat',sans-serif;
+            line-height:1.6;
+            color:#333;
+            background:#f8f6f2;
+            overflow-x:hidden;
+        }
+        img{max-width:100%;display:block;}
+        a{text-decoration:none;color:inherit;}
+
+        :root{
+            --primary:#8B4513;
+            --primary-dark:#654321;
+            --accent:#A52A2A;
+            --light:#f8f6f2;
+            --dark:#2c2c2c;
+            --text:#333;
+            --text-light:#6a6a6a;
+            --border:#e0d6c8;
+            --shadow:0 5px 15px rgba(0,0,0,.08);
+            --transition:all .3s ease;
+        }
+
+        h1,h2,h3,h4{
+            font-family:'Playfair Display',serif;
+            font-weight:500;
+            color:var(--dark);
+        }
+        h1{font-size:clamp(2.3rem,4vw,3.1rem);}
+        h2{font-size:clamp(1.8rem,3vw,2.2rem);}
+        h3{font-size:1.2rem;}
+
+        .container{
+            max-width:1200px;
+            margin:0 auto;
+            padding:0 1.5rem;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:.85rem 1.8rem;
+            border-radius:30px;
+            font-size:.85rem;
+            font-weight:500;
+            text-transform:uppercase;
+            letter-spacing:.1em;
+            transition:var(--transition);
+            cursor:pointer;
+            border:none;
+        }
+        .btn-primary{
+            background:var(--primary);
+            color:#fff;
+        }
+        .btn-primary:hover{background:var(--primary-dark);}
+        .btn-secondary{
+            background:transparent;
+            border:1px solid #fff;
+            color:#fff;
+        }
+        .btn-secondary:hover{background:#fff;color:var(--primary);}
+
+        /* HEADER */
+        header{
+            position:fixed;top:0;left:0;right:0;
+            z-index:1000;
+            background:rgba(255,255,255,.96);
+            backdrop-filter:blur(10px);
+            border-bottom:1px solid var(--border);
+        }
+        .header-inner{
+            display:flex;align-items:center;justify-content:space-between;
+            padding:1.1rem 1.5rem;
+            max-width:1200px;margin:0 auto;
+        }
+        .logo{display:flex;align-items:center;gap:.8rem;}
+        .logo-icon{
+            width:40px;height:40px;border-radius:50%;
+            background:var(--primary);
+            display:flex;align-items:center;justify-content:center;
+            color:#fff;font-size:1.2rem;
+        }
+        .logo-text{
+            font-family:'Playfair Display',serif;
+            font-size:1.5rem;font-weight:600;color:var(--dark);
+        }
+        .desktop-nav{display:none;}
+        .desktop-nav ul{display:flex;list-style:none;gap:2rem;}
+        .desktop-nav a{
+            font-size:.85rem;font-weight:500;
+            text-transform:uppercase;letter-spacing:.1em;
+            color:var(--text);position:relative;
+            transition:var(--transition);
+        }
+        .desktop-nav a:hover{color:var(--primary);}
+        .desktop-nav a::after{
+            content:'';position:absolute;bottom:-5px;left:0;
+            width:0;height:2px;background:var(--primary);
+            transition:var(--transition);
+        }
+        .desktop-nav a:hover::after{width:100%;}
+        .header-cta{display:none;align-items:center;gap:1rem;}
+        .phone{font-size:.85rem;font-weight:500;color:var(--text);}
+        .nav-toggle{
+            background:none;border:none;
+            font-size:1.2rem;color:var(--dark);cursor:pointer;
+        }
+
+        /* Mobile nav */
+        .mobile-nav{
+            position:fixed;top:0;left:0;width:100%;height:100%;
+            background:rgba(0,0,0,.5);
+            opacity:0;visibility:hidden;
+            transition:var(--transition);z-index:2000;
+        }
+        .mobile-nav.active{opacity:1;visibility:visible;}
+        .mobile-nav-content{
+            position:absolute;right:0;top:0;
+            width:80%;max-width:300px;height:100%;
+            background:#fff;padding:2rem;
+            transform:translateX(100%);
+            transition:var(--transition);
+        }
+        .mobile-nav.active .mobile-nav-content{transform:translateX(0);}
+        .mobile-nav-header{
+            display:flex;justify-content:space-between;align-items:center;
+            margin-bottom:2rem;
+        }
+        .mobile-nav-close{
+            background:none;border:none;font-size:1.2rem;cursor:pointer;
+        }
+        .mobile-nav ul{list-style:none;margin-bottom:2rem;}
+        .mobile-nav li{margin-bottom:1rem;}
+        .mobile-nav a{
+            font-size:.95rem;font-weight:500;
+            text-transform:uppercase;letter-spacing:.1em;
+        }
+        .mobile-nav-phone{
+            font-size:1rem;font-weight:600;
+            color:var(--primary);margin-bottom:1rem;
+        }
+
+        /* HERO */
+        .hero-menu{
+            padding-top:8rem;
+            min-height:55vh;
+            background:
+                linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,.4)),
+                url('etlap_hatterkep.jpg')
+                center/cover no-repeat;
+            color:#fff;
+            display:flex;align-items:center;text-align:center;
+        }
+        .hero-menu-content{max-width:750px;margin:0 auto;}
+        .hero-menu p{color:rgba(255,255,255,.9);margin:1rem 0 2rem;}
+        .hero-menu h1 {
+            color: #fff !important;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+
+
+        /* CATEGORY PILLS */
+      /* HERO alsó díszítő ív javítása */
+        .menu-category-nav {
+            margin-top: -1.5rem;        /* kisebb átfedés – nem takar bele */
+            padding-top: 3rem;        /* extra tér, hogy ne ütközzön */
+            border-radius: 40px 40px 0 0;
+        }
+
+        .menu-category-inner{
+            max-width:900px;margin:0 auto;
+            padding:.9rem 1.5rem;
+            display:flex;flex-wrap:wrap;
+            justify-content:center;gap:.6rem;
+        }
+        .cat-pill{
+            padding:.55rem 1.4rem;
+            border-radius:999px;
+            border:1px solid var(--border);
+            font-size:.8rem;
+            text-transform:uppercase;
+            letter-spacing:.12em;
+            background:#fff;
+            cursor:pointer;
+            transition:var(--transition);
+        }
+        .cat-pill.active,
+        .cat-pill:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+
+        /* MENU BLOKKOK */
+        .menu-section{padding:4rem 0 1rem;}
+        .menu-heading{text-align:center;margin-bottom:2rem;}
+        .menu-heading span.label{
+            text-transform:uppercase;
+            font-size:.75rem;letter-spacing:.18em;
+            color:var(--text-light);margin-bottom:.3rem;display:block;
+        }
+        .menu-heading h2{display:inline-block;position:relative;}
+        .menu-heading h2::after{
+            content:'';position:absolute;
+            bottom:-8px;left:50%;
+            transform:translateX(-50%);
+            width:60px;height:2px;background:var(--primary);
+        }
+
+        .menu-grid{
+            display:grid;
+            grid-template-columns:1fr;
+            gap:1.8rem;
+        }
+
+        .menu-item{
+            display:flex;
+            align-items:flex-start;
+            justify-content:space-between;
+            gap:1rem;
+            padding-bottom:1.2rem;
+            border-bottom:1px solid var(--border);
+        }
+        .menu-item:last-child{border-bottom:none;}
+
+        .menu-thumb{
+            width:95px;height:95px;
+            border-radius:14px;
+            overflow:hidden;
+            flex-shrink:0;
+            box-shadow:var(--shadow);
+        }
+        .menu-thumb img{
+            width:100%;height:100%;object-fit:cover;
+            transition:transform .3s ease;
+        }
+        .menu-item:hover .menu-thumb img{
+            transform:scale(1.05);
+        }
+
+        .menu-item-info{flex:1;}
+        .menu-item-title{
+            font-family:'Playfair Display',serif;
+            font-size:1.1rem;margin-bottom:.35rem;
+        }
+        .menu-item-meta{
+            font-size:.8rem;
+            text-transform:uppercase;
+            letter-spacing:.14em;
+            color:var(--text-light);
+            margin-bottom:.3rem;
+        }
+        .menu-item-description{
+            font-size:.9rem;
+            color:var(--text-light);
+        }
+        .menu-item-price{
+            font-family:'Playfair Display',serif;
+            font-size:1.15rem;
+            color:var(--primary);
+            margin-left:.8rem;
+            white-space:nowrap;
+            font-weight:600;
+        }
+
+        .menu-note{
+            font-size:.85rem;
+            color:var(--text-light);
+            margin-top:1.5rem;
+            text-align:center;
+        }
+
+        /* DRINKS */
+        .drinks-grid{
+            display:grid;
+            grid-template-columns:1fr;
+            gap:1.8rem;
+        }
+        .drink-group h3{
+            margin-bottom:.7rem;
+            color:var(--primary);
+            text-transform:uppercase;
+            letter-spacing:.18em;
+            font-size:.85rem;
+        }
+        .drink-row{
+            display:flex;
+            justify-content:space-between;
+            padding:.5rem 0;
+            font-size:.9rem;
+            border-bottom:1px solid var(--border);
+        }
+        .drink-row:last-child{border-bottom:none;}
+        .drink-name{flex:1;margin-right:1rem;}
+        .drink-price{
+            white-space:nowrap;
+            color:var(--primary);
+            font-weight:500;
+        }
+
+        /* FOOTER */
+        footer{
+            background:var(--dark);
+            color:#fff;
+            padding:3rem 0 1.5rem;
+            margin-top:3rem;
+        }
+        .footer-content{
+            display:grid;
+            grid-template-columns:1fr;
+            gap:2rem;
+            margin-bottom:2rem;
+        }
+        .footer-logo{
+            font-family:'Playfair Display',serif;
+            font-size:1.8rem;font-weight:600;margin-bottom:1rem;
+        }
+        .footer-about p{color:rgba(255,255,255,.7);}
+        .footer-links h3,
+        .footer-contact h3{
+            font-size:1.1rem;
+            margin-bottom:1.3rem;
+            position:relative;
+            display:inline-block;
+        }
+        .footer-links h3::after,
+        .footer-contact h3::after{
+            content:'';
+            position:absolute;
+            bottom:-7px;left:0;
+            width:40px;height:2px;background:var(--primary);
+        }
+        .footer-links ul{list-style:none;}
+        .footer-links li{margin-bottom:.7rem;}
+        .footer-links a{
+            color:rgba(255,255,255,.7);
+            transition:var(--transition);
+            font-size:.9rem;
+        }
+        .footer-links a:hover{color:#fff;}
+        .footer-contact p{
+            color:rgba(255,255,255,.7);
+            margin-bottom:.7rem;
+            display:flex;
+            align-items:center;
+            gap:.4rem;
+            font-size:.9rem;
+        }
+        .footer-contact i{color:var(--primary);width:18px;}
+        .footer-social{
+            display:flex;gap:.8rem;margin-top:1rem;
+        }
+        .footer-social a{
+            width:36px;height:36px;border-radius:50%;
+            background:rgba(255,255,255,.1);
+            display:flex;align-items:center;justify-content:center;
+            transition:var(--transition);
+        }
+        .footer-social a:hover{background:var(--primary);}
+        .footer-bottom{
+            text-align:center;
+            padding-top:1.2rem;
+            border-top:1px solid rgba(255,255,255,.1);
+            font-size:.85rem;
+            color:rgba(255,255,255,.6);
+        }
+
+        @media(min-width:768px){
+            .desktop-nav,.header-cta{display:flex;}
+            .nav-toggle{display:none;}
+            .menu-grid{grid-template-columns:1fr 1fr;}
+            .drinks-grid{grid-template-columns:1fr 1fr;}
+            .footer-content{
+                grid-template-columns:2fr 1fr 1.4fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="index.html" class="logo">
+            <div class="logo-icon"><i class="fas fa-utensils"></i></div>
+            <div class="logo-text">La Belle Cuisine</div>
+        </a>
+
+        <nav class="desktop-nav">
+            <ul>
+               <li><a href="#venue">Rendezvények</a></li>
+                <li><a href="menu.html">Étlap</a></li>
+                <li><a href="#about">Rólunk</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-cta">
+            <div class="phone"><i class="fas fa-phone"></i> +36 30 987 6543</div>
+            <a href="index.html#contact" class="btn btn-primary">Asztalfoglalás</a>
+        </div>
+
+        <button class="nav-toggle"><i class="fas fa-bars"></i></button>
+    </div>
+</header>
+
+<!-- Mobile nav -->
+<div class="mobile-nav">
+    <div class="mobile-nav-content">
+        <div class="mobile-nav-header">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-utensils"></i></div>
+                <div class="logo-text">La Belle Cuisine</div>
+            </div>
+            <button class="mobile-nav-close"><i class="fas fa-times"></i></button>
+        </div>
+
+        <ul>
+            <li><a href="#venue">Rendezvények</a></li>
+                <li><a href="menu.html">Étlap</a></li>
+                <li><a href="#about">Rólunk</a></li>
+        </ul>
+
+        <div class="mobile-nav-phone">
+            <i class="fas fa-phone"></i> +36 30 987 6543
+        </div>
+
+        <a href="index.html#contact" class="btn btn-primary">Asztalfoglalás</a>
+    </div>
+</div>
+
+<main>
+    <!-- Hero -->
+    <section class="hero-menu">
+        <div class="container">
+            <div class="hero-menu-content">
+                <h1>Étlap</h1>
+                <p>Szezonális, friss alapanyagok, mediterrán és magyar ízek modern tálalásban. Válogasson gondosan összeállított fogásaink közül.</p>
+                <a href="index.html#contact" class="btn btn-secondary">Asztalfoglalás</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category pills -->
+    <nav class="menu-category-nav">
+        <div class="menu-category-inner">
+            <button class="cat-pill active" data-target="elotelek">Előételek</button>
+            <button class="cat-pill" data-target="foetelek">Főételek</button>
+            <button class="cat-pill" data-target="desszertek">Desszertek</button>
+            <button class="cat-pill" data-target="italok">Borok & Italok</button>
+        </div>
+    </nav>
+
+    <!-- ELŐÉTELEK -->
+    <section id="elotelek" class="menu-section">
+        <div class="container">
+            <div class="menu-heading">
+                <span class="label">Kezdésnek</span>
+                <h2>Előételek</h2>
+            </div>
+
+            <div class="menu-grid">
+                <article class="menu-item">
+                    <div class="menu-thumb">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80" alt="Sajtválogatás">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-title">Sajtválogatás házi chutney-val</div>
+                        <div class="menu-item-meta">sajtválogatás • dió • házi gyümölcs chutney</div>
+                        <p class="menu-item-description">
+                            Háromféle érlelt sajt, karamellizált dió és szezonális gyümölcsökből készült saját chutney – megosztós kedvenc.
+                        </p>
+                    </div>
+                    <div class="menu-item-price">4 900 Ft</div>
+                </article>
+
+                <article class="menu-item">
+                    <div class="menu-thumb">
+                        <img src="https://images.unsplash.com/photo-1604908176997-1251884b08a5?auto=format&fit=crop&w=400&q=80" alt="Lazactatár">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-title">Lazactatár avokádóval</div>
+                        <div class="menu-item-meta">friss lazac • avokádó • lime</div>
+                        <p class="menu-item-description">
+                            Könnyű, citrusos lazactatár krémes avokádóval és ropogós pirítóssal – tökéletes kezdés egy hosszú vacsorához.
+                        </p>
+                    </div>
+                    <div class="menu-item-price">5 400 Ft</div>
+                </article>
+
+                <article class="menu-item">
+                    <div class="menu-thumb">
+                        <img src="https://images.unsplash.com/photo-1514996937319-344454492b37?auto=format&fit=crop&w=400&q=80" alt="Gombakrémleves">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-title">Selymes erdei gombakrémleves</div>
+                        <div class="menu-item-meta">erdei gombák • kakukkfű • pirított magvak</div>
+                        <p class="menu-item-description">
+                            Krémes leves friss gombákból, egy csipet tejszínnel és ropogós tökmaggal tálalva.
+                        </p>
+                    </div>
+                    <div class="menu-item-price">3 200 Ft</div>
+                </article>
+
+                <article class="menu-item">
+                    <div class="menu-thumb">
+                        <img src="https://images.unsplash.com/photo-1504753793650-d4a2b783c15e?auto=format&fit=crop&w=400&q=80" alt="Caprese">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-title">Caprese „La Belle”</div>
+                        <div class="menu-item-meta">bivalymozzarella • paradicsom variációk</div>
+                        <p class="menu-item-description">
+                            Klasszikus olasz előételünk saját csavarral: különböző textúrájú paradicsom és illatos bazsalikomolaj.
+                        </p>
+                    </div>
+                    <div class="menu-item-price">3 900 Ft</div>
+                </article>
+            </div>
+
+            <p class="menu-note">Kérjük, ételallergiáját jelezze kollégáinknak – örömmel segítünk a választásban.</p>
+        </div>
+    </section>
+
+    <!-- FŐÉTELEK -->
+    <section id="foetelek" class="menu-section">
+        <div class="container">
+            <div class="menu-heading">
+                <span class="label">Főszerepben</span>
+                <h2>Főételek</h2>
+            </div>
+
+            <div class="menu-grid">
+                <article class="menu-item">
+                    <div class="menu-thumb">
+                        <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=400&q=80" alt="Wagyu steak">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-title">Wagyu tányér</div>
+                        <div class="menu-item-meta">wagyu marha • burgonyagratin • zöldségek</div>
+                        <p class="menu-item-description">
+                            Prémium minőségű wagyu steak, kívül karamellizált, belül omlós – klasszikus köretekkel, elegáns tálalással.
+                        </p>
+                    </div>
+                    <div class="menu-item-price">14 900 Ft</div>
+                </article>
+
+                <article class="menu-item">
+                    <div class="menu-thumb">
+                        <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=400&q=80" alt="Truffle risotto">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-title">Truffle risotto</div>
+                        <div class="menu-item-meta">fekete szarvasgomba • parmezán • arborio rizs</div>
+                        <p class="menu-item-description">
+                            Krémes rizottó intenzív szarvasgomba aromával, parmezánforgáccsal és fehérborral ízesítve.
+                        </p>
+                    </div>
+                    <div class="menu-item-price">7 200 Ft</div>
+                </article>
+
+                <article class="menu-item">
+                    <div class="menu-thumb">
+                        <img src="https://images.unsplash.com/photo-1615937691194-96f162713c5a?auto=format&fit=crop&w=400&q=80" alt="Konfitált kacsa">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-title">Konfitált kacsacomb</div>
+                        <div class="menu-item-meta">vajas burgonyapüré • karamellizált alma</div>
+                        <p class="menu-item-description">
+                            Lassú tűzön, saját zsírjában készült kacsacomb ropogós bőrrel, édeskés almával és fűszeres káposztával.
+                        </p>
+                    </div>
+                    <div class="menu-item-price">6 900 Ft</div>
+                </article>
+
+                <article class="menu-item">
+                    <div class="menu-thumb">
+                        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=400&q=80" alt="Tőkehal">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-title">Fűszeres tőkehal filé</div>
+                        <div class="menu-item-meta">citromos bulgur • zöldfűszeres joghurt</div>
+                        <p class="menu-item-description">
+                            Könnyed, mediterrán hangulatú halétel frissítő körettel, a tenger ízeit idézve.
+                        </p>
+                    </div>
+                    <div class="menu-item-price">6 400 Ft</div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESSZERTEK -->
+    <section id="desszertek" class="menu-section">
+        <div class="container">
+            <div class="menu-heading">
+                <span class="label">Levezetés</span>
+                <h2>Desszertek</h2>
+            </div>
+
+            <div class="menu-grid">
+                <article class="menu-item">
+                    <div class="menu-thumb">
+                        <img src="https://images.unsplash.com/photo-1612198527510-1d76e8704612?auto=format&fit=crop&w=400&q=80" alt="Csoki fondant">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-title">Csokoládé fondant</div>
+                        <div class="menu-item-meta">70%-os étcsokoládé • málnafagylalt</div>
+                        <p class="menu-item-description">
+                            Klasszikus „folyós belsejű” csokoládé desszert, amely bármely vacsora méltó lezárása.
+                        </p>
+                    </div>
+                    <div class="menu-item-price">3 200 Ft</div>
+                </article>
+
+                <article class="menu-item">
+                    <div class="menu-thumb">
+                        <img src="https://images.unsplash.com/photo-1601972599720-36938d4ecd31?auto=format&fit=crop&w=400&q=80" alt="Tiramisu">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-title">Tiramisu „La Belle”</div>
+                        <div class="menu-item-meta">mascarpone • erős kávé • kakaópor</div>
+                        <p class="menu-item-description">
+                            Házi készítésű tiramisu, enyhén krémesebb állaggal, roppanós amaretti morzsával.
+                        </p>
+                    </div>
+                    <div class="menu-item-price">2 800 Ft</div>
+                </article>
+
+                <article class="menu-item">
+                    <div class="menu-thumb">
+                        <img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=400&q=80" alt="Citromtorta">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-title">Citromtorta olasz habcsókkal</div>
+                        <div class="menu-item-meta">citromkrém • flambírozott habcsók</div>
+                        <p class="menu-item-description">
+                            Frissítő, savanykás desszert a könnyedebb befejezés kedvelőinek.
+                        </p>
+                    </div>
+                    <div class="menu-item-price">2 900 Ft</div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ITALOK / BOROK -->
+    <section id="italok" class="menu-section">
+        <div class="container">
+            <div class="menu-heading">
+                <span class="label">Koccintsunk</span>
+                <h2>Borok & Italok</h2>
+            </div>
+
+            <div class="drinks-grid">
+                <div class="drink-group">
+                    <h3>Ház borai (dl)</h3>
+                    <div class="drink-row">
+                        <div class="drink-name">Fehér bor – száraz</div>
+                        <div class="drink-price">850 Ft</div>
+                    </div>
+                    <div class="drink-row">
+                        <div class="drink-name">Vörös bor – száraz</div>
+                        <div class="drink-price">890 Ft</div>
+                    </div>
+                    <div class="drink-row">
+                        <div class="drink-name">Rosé – gyümölcsös</div>
+                        <div class="drink-price">880 Ft</div>
+                    </div>
+                </div>
+
+                <div class="drink-group">
+                    <h3>Röviditalok</h3>
+                    <div class="drink-row">
+                        <div class="drink-name">Unicum / Unicum Szilva (4 cl)</div>
+                        <div class="drink-price">1 490 Ft</div>
+                    </div>
+                    <div class="drink-row">
+                        <div class="drink-name">Gin – prémium választék (4 cl-től)</div>
+                        <div class="drink-price">1 900 Ft-tól</div>
+                    </div>
+                    <div class="drink-row">
+                        <div class="drink-name">Whisky – válogatott skót és ír (4 cl-től)</div>
+                        <div class="drink-price">1 990 Ft-tól</div>
+                    </div>
+                </div>
+
+                <div class="drink-group">
+                    <h3>Koktélok</h3>
+                    <div class="drink-row">
+                        <div class="drink-name">Aperol Spritz</div>
+                        <div class="drink-price">2 900 Ft</div>
+                    </div>
+                    <div class="drink-row">
+                        <div class="drink-name">Espresso Martini</div>
+                        <div class="drink-price">3 200 Ft</div>
+                    </div>
+                    <div class="drink-row">
+                        <div class="drink-name">La Belle Signature koktél</div>
+                        <div class="drink-price">3 400 Ft</div>
+                    </div>
+                </div>
+
+                <div class="drink-group">
+                    <h3>Alkoholfmentes</h3>
+                    <div class="drink-row">
+                        <div class="drink-name">Házi limonádé (0,5 l – több ízben)</div>
+                        <div class="drink-price">1 490 Ft</div>
+                    </div>
+                    <div class="drink-row">
+                        <div class="drink-name">Prémium ásványvíz (0,33 / 0,75 l)</div>
+                        <div class="drink-price">790 / 1 490 Ft</div>
+                    </div>
+                    <div class="drink-row">
+                        <div class="drink-name">Frissen őrölt kávékülönlegességek</div>
+                        <div class="drink-price">790 Ft-tól</div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="menu-note">Az árak forintban értendők és tartalmazzák az ÁFÁ-t. A szervizdíj mértéke 12%.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">La Belle Cuisine</div>
+                <p>A La Belle Cuisine Tiszaújváros egyik legrangosabb étterme, ahol a mediterrán és magyar ízek tökéletes összhangját kínáljuk vendégeinknek.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h3>Gyors linkek</h3>
+                <ul>
+                    <li><a href="index.html#home">Kezdőlap</a></li>
+                    <li><a href="index.html#about">Rólunk</a></li>
+                    <li><a href="index.html#gift-card">Ajándékutalvány</a></li>
+                    <li><a href="index.html#live-music">Élő zene</a></li>
+                    <li><a href="index.html#venue">Rendezvények</a></li>
+                    <li><a href="menu.html">Étlap</a></li>
+                    <li><a href="index.html#gallery">Galéria</a></li>
+                    <li><a href="index.html#contact">Kapcsolat</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Kapcsolat</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Tiszaújváros, Kossuth Lajos u. 15.</p>
+                <p><i class="fas fa-phone"></i> +36 30 987 6543</p>
+                <p><i class="fas fa-envelope"></i> info@labellecuisine.hu</p>
+                <p><i class="fas fa-clock"></i> H-P: 11:30–23:00, Szo-V: 12:00–24:00</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 La Belle Cuisine. Minden jog fenntartva.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile nav
+    const navToggle = document.querySelector('.nav-toggle');
+    const mobileNav = document.querySelector('.mobile-nav');
+    const mobileNavClose = document.querySelector('.mobile-nav-close');
+
+    navToggle.addEventListener('click', () => {
+        mobileNav.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    });
+
+    mobileNavClose.addEventListener('click', () => {
+        mobileNav.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+
+    mobileNav.addEventListener('click', e => {
+        if (e.target === mobileNav) {
+            mobileNav.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    });
+
+    // Category pill scroll
+    document.querySelectorAll('.cat-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+            document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+
+            const id = pill.getAttribute('data-target');
+            const target = document.getElementById(id);
+            if (!target) return;
+
+            const headerHeight = document.querySelector('header').offsetHeight;
+            const top = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 10;
+
+            window.scrollTo({top, behavior:'smooth'});
+        });
+    });
+</script>
+
+</body>
+</html>

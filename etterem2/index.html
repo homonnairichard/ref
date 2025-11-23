@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Belle Cuisine | Gasztroélmény Tiszaújvárosban</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==== RESET ==== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ==== VARIABLES ==== */
+        :root {
+            --primary: #8B4513;
+            --primary-dark: #654321;
+            --accent: #A52A2A;
+            --light: #f8f6f2;
+            --dark: #2c2c2c;
+            --text: #333;
+            --text-light: #6a6a6a;
+            --border: #e0d6c8;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --shadow-strong: 0 25px 60px rgba(0,0,0,0.25);
+            --transition: all 0.3s ease;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 3.6vw, 2.2rem);
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+        }
+
+        p {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-heading span.label {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-heading h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 1.8rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ==== HEADER ==== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .desktop-nav {
+            display: none;
+        }
+
+        .desktop-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .desktop-nav a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .desktop-nav a:hover {
+            color: var(--primary);
+        }
+
+        .desktop-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .desktop-nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-cta {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .phone {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .nav-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .mobile-nav.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav-content {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 80%;
+            max-width: 300px;
+            height: 100%;
+            background: white;
+            padding: 2rem;
+            transform: translateX(100%);
+            transition: var(--transition);
+        }
+
+        .mobile-nav.active .mobile-nav-content {
+            transform: translateX(0);
+        }
+
+        /* ==== SÉF AJÁNLJA ==== */
+.chef-special{
+    background:#ffffff;
+    padding:5rem 0;
+}
+.chef-special .section-heading p{
+    max-width:520px;
+    margin:0.8rem auto 0;
+}
+.chef-grid{
+    max-width:1100px;
+    margin:3rem auto 0;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:2rem;
+}
+.chef-card{
+    background:var(--light);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    display:grid;
+    grid-template-columns:1.1fr 1.4fr;
+}
+.chef-image{
+    position:relative;
+    min-height:220px;
+}
+.chef-image img{
+    width:100%;height:100%;
+    object-fit:cover;
+}
+.chef-badge{
+    position:absolute;
+    top:14px;left:14px;
+    background:rgba(0,0,0,.75);
+    color:#fff;
+    padding:.4rem .9rem;
+    font-size:.75rem;
+    text-transform:uppercase;
+    letter-spacing:.16em;
+    border-radius:999px;
+}
+.chef-content{
+    padding:1.8rem 2rem 1.6rem;
+}
+.chef-course{
+    font-size:.75rem;
+    text-transform:uppercase;
+    letter-spacing:.16em;
+    color:var(--text-light);
+    margin-bottom:.3rem;
+}
+.chef-title{
+    font-family:'Playfair Display',serif;
+    font-size:1.3rem;
+    margin-bottom:.4rem;
+}
+.chef-text{
+    font-size:.9rem;
+    color:var(--text-light);
+    margin-bottom:.6rem;
+}
+.chef-meta{
+    font-size:.8rem;
+    color:var(--text-light);
+}
+.chef-price{
+    font-family:'Playfair Display',serif;
+    font-size:1.2rem;
+    color:var(--primary);
+    font-weight:600;
+    margin-top:.4rem;
+}
+@media (max-width:768px){
+    .chef-card{
+        grid-template-columns:1fr;
+    }
+}
+
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .mobile-nav-close {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .mobile-nav li {
+            margin-bottom: 1rem;
+        }
+
+        .mobile-nav a {
+            font-size: 1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text);
+        }
+
+        .mobile-nav-phone {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* ==== HERO ==== */
+        .hero {
+            padding-top: 8rem;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-buttons .btn {
+            background: var(--primary);
+            color: white;
+            border: 1px solid var(--primary);
+        }
+
+        .hero-buttons .btn-secondary {
+            background: transparent;
+            border: 1px solid white;
+        }
+
+        .hero-buttons .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* ==== FLOATING INTRO (Városliget-stílus) ==== */
+        .floating-intro {
+            background: #fff;
+            padding: 0 0 7rem;
+            position: relative;
+        }
+
+        .floating-wrapper {
+            max-width: 1100px;
+            margin: -4rem auto 0;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+
+        .floating-image-main {
+            width: 70%;
+            margin: 0 auto;
+            box-shadow: var(--shadow-strong);
+            overflow: hidden;
+        }
+
+        .floating-image-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.02);
+        }
+
+        .floating-tagline {
+            position: absolute;
+            left: 50%;
+            top: 40%;
+            transform-origin: left top;
+            transform: rotate(-90deg) translateX(-50%);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.08em;
+            color: var(--text-light);
+            white-space: nowrap;
+        }
+
+        .floating-card {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -4.5rem;
+            width: 420px;
+            max-width: 90%;
+            background: #fffdf7;
+            box-shadow: var(--shadow-strong);
+            padding: 2.3rem 2.6rem 2rem;
+            font-size: 0.95rem;
+            border-radius: 10px;
+        }
+
+        .floating-card.decorated {
+            border: 1px solid var(--border);
+        }
+
+        .floating-card.decorated::before,
+        .floating-card.decorated::after {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .floating-card.decorated::before {
+            top: 10px;
+            left: 10px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .floating-card.decorated::after {
+            bottom: 10px;
+            right: 10px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .floating-card h2 {
+            margin-bottom: 0.75rem;
+        }
+
+        .floating-card h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: var(--primary);
+            margin-top: 0.5rem;
+        }
+
+        .floating-card .floating-subtitle {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--text-light);
+            margin-bottom: 0.75rem;
+        }
+
+        .floating-card p {
+            margin-bottom: 0.6rem;
+        }
+
+        /* ==== ABOUT ==== */
+        .about {
+            background: var(--light);
+            padding-top: 7rem;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            text-align: left;
+        }
+
+        .about-text h2::after {
+            left: 0;
+            transform: none;
+        }
+
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ==== GIFT CARD ==== */
+        .gift-card {
+            background: white;
+        }
+
+        .gift-card-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .gift-card-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-strong);
+        }
+
+        .gift-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gift-card-text h2 {
+            text-align: left;
+        }
+
+        .gift-card-text h2::after {
+            left: 0;
+            transform: none;
+        }
+
+        .gift-card-text blockquote {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--primary);
+            border-left: 3px solid var(--primary);
+            padding-left: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        /* ==== LIVE MUSIC ==== */
+        .live-music {
+            background: var(--light);
+        }
+
+        .live-music-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .live-music-text h2 {
+            text-align: left;
+        }
+
+        .live-music-text h2::after {
+            left: 0;
+            transform: none;
+        }
+
+        .live-music-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-strong);
+        }
+
+        .live-music-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .music-schedule {
+            margin-top: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .music-schedule h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .music-schedule p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* ==== VENUE ==== */
+        .venue {
+            background: white;
+        }
+
+        .venue-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .venue-text h2 {
+            text-align: left;
+        }
+
+        .venue-text h2::after {
+            left: 0;
+            transform: none;
+        }
+
+        .venue-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-strong);
+        }
+
+        .venue-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .venue-capacity {
+            margin-top: 2rem;
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .venue-capacity h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* ==== DESSZERT VONAL + REVIEW KÁRTYÁK (Városliget hangulat) ==== */
+        .dessert-divider {
+            max-width: 900px;
+            margin: 5rem auto 1rem;
+            text-align: center;
+        }
+
+        .dessert-divider img {
+            margin: 0 auto 2rem;
+            border-radius: 14px;
+            box-shadow: var(--shadow-strong);
+        }
+
+        .divider-line-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .divider-line {
+            flex: 1;
+            max-width: 220px;
+            height: 1px;
+            background: #b5b5b5;
+        }
+
+        .divider-decor {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.2em;
+        }
+
+        .reviews {
+            background: var(--light);
+            padding-top: 3rem;
+            padding-bottom: 5rem;
+        }
+
+        .reviews-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .review-card {
+            background: #fff;
+            padding: 1.4rem 1.5rem 1.6rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            font-size: 0.9rem;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-name {
+            font-weight: 600;
+        }
+
+        .review-date {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .stars {
+            color: #ffc107;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+        }
+
+        /* ==== MENU ==== */
+        .menu {
+            background: white;
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-category {
+            padding: 0.7rem 1.5rem;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .menu-category.active,
+        .menu-category:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .menu-item-info {
+            flex: 1;
+        }
+
+        .menu-item-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .menu-item-description {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0;
+        }
+
+        .menu-item-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-left: 1.5rem;
+            white-space: nowrap;
+        }
+
+        /* ==== GALLERY ==== */
+        .gallery {
+            background: var(--light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 1 / 1;
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ==== CONTACT ==== */
+        .contact {
+            background: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* ==== FOOTER ==== */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-links h3,
+        .footer-contact h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-links h3::after,
+        .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-contact p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-contact i {
+            color: var(--primary);
+            width: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* ==== RESPONSIVE ==== */
+        @media (min-width: 768px) {
+            .desktop-nav,
+            .header-cta {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: none;
+            }
+
+            .about-content,
+            .gift-card-content,
+            .live-music-content,
+            .venue-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .menu-items {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 2fr 1fr 1.5fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: repeat(3, minmax(0,1fr));
+            }
+        }
+
+        @media (max-width: 900px) {
+            .floating-wrapper {
+                margin-top: -2rem;
+            }
+
+            .floating-tagline {
+                display: none;
+            }
+
+            .floating-card {
+                position: static;
+                transform: none;
+                margin: 2rem auto 0;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .gallery-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="#home" class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-utensils"></i>
+            </div>
+            <div class="logo-text">La Belle Cuisine</div>
+        </a>
+
+        <nav class="desktop-nav">
+            <ul>
+                <li><a href="#venue">Rendezvények</a></li>
+                <li><a href="menu.html">Étlap</a></li>
+                <li><a href="#about">Rólunk</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-cta">
+            <div class="phone">
+                <i class="fas fa-phone"></i> +36 30 987 6543
+            </div>
+            <a href="#contact" class="btn btn-primary">Asztalfoglalás</a>
+        </div>
+
+        <button class="nav-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile Navigation -->
+<div class="mobile-nav">
+    <div class="mobile-nav-content">
+        <div class="mobile-nav-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="logo-text">La Belle Cuisine</div>
+            </div>
+            <button class="mobile-nav-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <ul>
+            <li><a href="#venue">Rendezvények</a></li>
+                <li><a href="menu.html">Étlap</a></li>
+                <li><a href="#about">Rólunk</a></li>
+        </ul>
+
+        <div class="mobile-nav-phone">
+            <i class="fas fa-phone"></i> +36 30 987 6543
+        </div>
+
+        <a href="#contact" class="btn btn-primary">Asztalfoglalás</a>
+    </div>
+</div>
+
+<main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Gasztroélmény Tiszaújváros szívében</h1>
+                <p>Fedezze fel a mediterrán és magyar ízek tökéletes harmóniáját a La Belle Cuisine éttermünkben, ahol minden fogás egy műalkotás.</p>
+                <div class="hero-buttons">
+                    <a href="menu.html" class="btn">Étlap megtekintése</a>
+                    <a href="#contact" class="btn btn-secondary">Asztalfoglalás</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Intro (Városliget-szerű overlay) -->
+    <section class="floating-intro">
+        <div class="floating-wrapper">
+            <div class="floating-image-main">
+                <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1400&q=80" alt="La Belle Cuisine panoráma">
+            </div>
+            <div class="floating-tagline">
+                Ahol az idő is megpihen.
+            </div>
+            <div class="floating-card decorated">
+                <div class="floating-subtitle">Rólunk</div>
+                <h2>La Belle Cuisine</h2>
+                <p>A La Belle Cuisine egy modern bisztró és elegáns étterem találkozása. Meleg, otthonos belső tereinkben minden részlet azért dolgozik, hogy a látogatásod ne csak egy vacsora, hanem maradandó élmény legyen.</p>
+                <p>Az üvegfalakon túl Tiszaújváros nyugodt ritmusa, az asztalon finom fogások, a háttérben élő gitárzene – a rohanó hétköznapok után itt valóban lelassulhatsz.</p>
+                <a href="#about" class="btn btn-primary" style="margin-top:0.5rem;">Ismerj meg minket</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="chef-special" id="chef-special">
+    <div class="container">
+        <div class="section-heading">
+            <span class="label">Séf ajánlja</span>
+            <h2>A hét ajánlatai</h2>
+            <p>Séfunk minden héten összeállít egy rövid válogatást a szezon legjobb alapanyagaiból – ezekkel biztosan nem lősz mellé.</p>
+        </div>
+
+        <div class="chef-grid">
+            <!-- 1. ajánlat -->
+            <article class="chef-card">
+                <div class="chef-image">
+                    <img src="https://images.unsplash.com/photo-1604908176997-1251884b08a5?auto=format&fit=crop&w=900&q=80" alt="Lazactatár séf ajánlata">
+                    <div class="chef-badge">Séf ajánlja</div>
+                </div>
+                <div class="chef-content">
+                    <div class="chef-course">Előétel</div>
+                    <div class="chef-title">Lazactatár avokádóval & lime habbal</div>
+                    <p class="chef-text">
+                        Friss norvég lazac, krémes avokádó és könnyű lime hab – igazi frissítő kezdés egy hosszú vacsorához.
+                    </p>
+                    <p class="chef-meta">Ajánlott bor: Száraz furmint, helyi borászat válogatása.</p>
+                    <div class="chef-price">5 900 Ft</div>
+                </div>
+            </article>
+
+            <!-- 2. ajánlat -->
+            <article class="chef-card">
+                <div class="chef-image">
+                    <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80" alt="Wagyu steak">
+                    <div class="chef-badge">Signature</div>
+                </div>
+                <div class="chef-content">
+                    <div class="chef-course">Főétel</div>
+                    <div class="chef-title">Wagyu steak vörösboros mártással</div>
+                    <p class="chef-text">
+                        Közepesen átsütött wagyu marha, zelleres burgonyapürével és rozmaringos szőlőmártással – a La Belle Cuisine egyik ikonikus fogása.
+                    </p>
+                    <p class="chef-meta">Ajánlott bor: Villányi cabernet sauvignon.</p>
+                    <div class="chef-price">15 900 Ft</div>
+                </div>
+            </article>
+
+            <!-- 3. ajánlat -->
+            <article class="chef-card">
+                <div class="chef-image">
+                    <img src="https://images.unsplash.com/photo-1612198527510-1d76e8704612?auto=format&fit=crop&w=900&q=80" alt="Csoki fondant">
+                    <div class="chef-badge">Desszert</div>
+                </div>
+                <div class="chef-content">
+                    <div class="chef-course">Desszert</div>
+                    <div class="chef-title">72%-os csokoládé fondant málna sorbettel</div>
+                    <p class="chef-text">
+                        Belül lágy, kívül roppanós csokoládéfondant, házi málna sorbettel és pirított pisztáciával – kötelező befejezés.
+                    </p>
+                    <p class="chef-meta">Ajánlott ital: Espresso vagy desszertbor.</p>
+                    <div class="chef-price">3 600 Ft</div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <span class="label">Rólunk</span>
+                    <h2>La Belle Cuisine</h2>
+                    <p>A La Belle Cuisine nem csupán egy étterem – sokkal inkább egy hely, ahol megpihenhetsz, elidőzhetsz, és újra rátalálhatsz a harmóniára. Itt a múlt és a jelen természetes módon fonódik össze, a Tiszaújváros bája pedig ma is élményt ad – legyen szó egy hangulatos ebédről, egy frissítő kávéról a séta után, vagy egy közös ünnepről a szeretteiddel.</p>
+                    <p>Tiszaújváros szívében, a városi park közelében olyan helyet találsz, ahol jó lenni. Ahol a gasztronómiai klasszikusok új értelmet nyernek, a kiszolgálás barátságos, és minden évszakban egy kicsit másképp szerethető.</p>
+                    <p>Légy a vendégünk – és engedd, hogy Téged is elvarázsoljon a La Belle Cuisine időtlen atmoszférája.</p>
+                    <a href="#contact" class="btn btn-primary">További információk</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=80" alt="La Belle Cuisine belső tere">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Venue Section -->
+    <section class="venue" id="venue">
+        <div class="container">
+            <div class="venue-content">
+                <div class="venue-image">
+                    <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1000&q=80" alt="Rendezvényhelyszín">
+                </div>
+                <div class="venue-text">
+                    <span class="label">Rendezvényhelyszín</span>
+                    <h2>Emlékezetes rendezvények helyszíne</h2>
+                    <p>Legyen szó csapatépítőről, üzleti vacsoráról, évzáró ünnepségről vagy protokolláris eseményről – a La Belle Cuisine elegáns terei és professzionális csapata biztos alapot ad minden céges rendezvényhez.</p>
+                    <p>Emellett meghitt esküvők, évfordulók és családi ünnepségek is könnyed eleganciával valósulnak meg, a városi hangulat és a természet közelsége pedig minden alkalmat különlegessé tesz.</p>
+                    
+                    <div class="venue-capacity">
+                        <h3>Befogadóképesség</h3>
+                        <p>Helyszíneink befogadóképessége a program függvényében 50-150 fő között alakítható. Adottságai révén kiváló koncert-, party-, fesztivál- és rendezvényhelyszín, dísztermünk pedig kiválóan alkalmas exkluzív események megrendezésére.</p>
+                        <p><strong>BEFOGADÓKÉPESSÉG: 50 - 150 FŐ</strong></p>
+                    </div>
+                    
+                    <a href="#contact" class="btn btn-primary">Rendezvény megbeszélése</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dessert divider + Reviews (ütős blokk) -->
+    <section class="dessert-divider">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80" alt="Desszert a La Belle Cuisine-ben">
+        <div class="divider-line-wrap">
+            <div class="divider-line"></div>
+            <div class="divider-decor">✻ ✻ ✻</div>
+            <div class="divider-line"></div>
+        </div>
+    </section>
+
+    <section class="reviews">
+        <div class="container">
+            <div class="section-heading">
+                <span class="label">Visszajelzések</span>
+                <h2>Vendégeink mondták</h2>
+                <p>Az élmény itt nem ér véget az utolsó falatnál – vendégeink mosolyát visszük magunkkal.</p>
+            </div>
+
+            <div class="reviews-grid">
+                <article class="review-card">
+                    <div class="review-header">
+                        <div>
+                            <div class="review-name">Ildikó Szabó</div>
+                            <div class="review-date">2024. 03. 12.</div>
+                        </div>
+                        <div><i class="fab fa-google"></i></div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <p>„Kedves, figyelmes kiszolgálás, fantasztikus ételek és csodás hangulat. Ritka, hogy egy hely ennyire mindenben ott legyen.”</p>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-header">
+                        <div>
+                            <div class="review-name">Nick Hewis</div>
+                            <div class="review-date">2024. 02. 09.</div>
+                        </div>
+                        <div><i class="fab fa-google"></i></div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <p>„Very warm and welcoming place, with amazing food and great live music. A true hidden gem in Tiszaújváros.”</p>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-header">
+                        <div>
+                            <div class="review-name">Ágnes Farkas</div>
+                            <div class="review-date">2024. 01. 21.</div>
+                        </div>
+                        <div><i class="fab fa-google"></i></div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <p>„Esküvői vacsoránkat tartottuk itt – profi szervezés, rugalmas csapat és felejthetetlen este. Mindenkinek ajánlom!”</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-heading">
+                <span class="label">Galéria</span>
+                <h2>Tekintse meg éttermünket</h2>
+                <p>Ismerje meg a La Belle Cuisine hangulatát és ételeinket képeinken keresztül.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Étterem belső tere">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1578474842917-5c5c78435714?auto=format&fit=crop&w=900&q=80" alt="Ételek">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80" alt="Halételek">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80" alt="Wagyu tányér">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-heading">
+                <span class="label">Kapcsolat</span>
+                <h2>Lépjen velünk kapcsolatba</h2>
+                <p>Kérjük, vegye fel velünk a kapcsolatot asztalfoglalás vagy bármilyen egyéb kérdés esetén.</p>
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Cím</h3>
+                            <p>Tiszaújváros, Kossuth Lajos u. 15.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Telefon</h3>
+                            <p>+36 30 987 6543</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>info@labellecuisine.hu</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Nyitvatartás</h3>
+                            <p>Hétfő - Péntek: 11:30 - 23:00</p>
+                            <p>Szombat - Vasárnap: 12:00 - 24:00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3>Küldjön üzenetet</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Név *</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email *</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Telefon</label>
+                            <input type="tel" id="phone" class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="message">Üzenet *</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Üzenet küldése</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">La Belle Cuisine</div>
+                <p>A La Belle Cuisine Tiszaújváros egyik legrangosabb étterme, ahol a mediterrán és magyar ízek tökéletes összhangját kínáljuk vendégeinknek.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h3>Gyors linkek</h3>
+                <ul>
+                    <li><a href="#home">Kezdőlap</a></li>
+                    <li><a href="#about">Rólunk</a></li>
+                    <li><a href="#gift-card">Ajándékutalvány</a></li>
+                    <li><a href="#live-music">Élő zene</a></li>
+                    <li><a href="#venue">Rendezvények</a></li>
+                    <li><a href="menu.html">Étlap</a></li>
+                    <li><a href="#gallery">Galéria</a></li>
+                    <li><a href="#contact">Kapcsolat</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Kapcsolat</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Tiszaújváros, Kossuth Lajos u. 15.</p>
+                <p><i class="fas fa-phone"></i> +36 30 987 6543</p>
+                <p><i class="fas fa-envelope"></i> info@labellecuisine.hu</p>
+                <p><i class="fas fa-clock"></i> H-P: 11:30-23:00, Szo-V: 12:00-24:00</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 La Belle Cuisine. Minden jog fenntartva.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile Navigation Toggle
+    const navToggle = document.querySelector('.nav-toggle');
+    const mobileNav = document.querySelector('.mobile-nav');
+    const mobileNavClose = document.querySelector('.mobile-nav-close');
+
+    navToggle.addEventListener('click', () => {
+        mobileNav.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    });
+
+    mobileNavClose.addEventListener('click', () => {
+        mobileNav.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+
+    mobileNav.addEventListener('click', (e) => {
+        if (e.target === mobileNav) {
+            mobileNav.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    });
+
+    // Menu Category Toggle
+    const menuCategories = document.querySelectorAll('.menu-category');
+    
+    menuCategories.forEach(category => {
+        category.addEventListener('click', () => {
+            menuCategories.forEach(cat => cat.classList.remove('active'));
+            category.classList.add('active');
+        });
+    });
+
+    // Form Submission
+    const contactForm = document.getElementById('contactForm');
+    
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Köszönjük az üzenetét! Hamarosan felvesszük Önnel a kapcsolatot.');
+        contactForm.reset();
+    });
+
+    // Smooth Scrolling for Anchor Links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            e.preventDefault();
+            
+            const targetElement = document.querySelector(targetId);
+            if (!targetElement) return;
+            
+            const headerHeight = document.querySelector('header').offsetHeight;
+            const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+            
+            window.scrollTo({
+                top: targetPosition,
+                behavior: 'smooth'
+            });
+            
+            // Close mobile nav if open
+            if (mobileNav.classList.contains('active')) {
+                mobileNav.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
